@@ -1,53 +1,76 @@
 const projects = document.getElementById("projects");
 
+function textElement(tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
 function projectEntry(project) {
-  const article = document.createElement("article");
-  article.className = "project";
+  const entry = document.createElement("details");
+  entry.className = "entry";
+  if (project.id) entry.id = project.id;
 
-  function addText(tag, text, className) {
-    const element = document.createElement(tag);
-    element.textContent = text;
-    if (className) element.className = className;
-    article.append(element);
-    return element;
-  }
+  const summary = document.createElement("summary");
+  summary.append(
+    textElement("span", project.title, "entry-title"),
+    textElement("span", project.pushes || "", "kind"),
+    textElement("span", project.status || "Published", "state")
+  );
 
-  if (project.pushes) addText("p", project.pushes, "label");
-  addText("h3", project.title);
-  if (project.hook) addText("p", project.hook);
+  const body = document.createElement("div");
+  body.className = "entry-note";
+  if (project.hook) body.append(textElement("p", project.hook));
+  if (project.observation) body.append(textElement("p", project.observation));
   if (project.audio) {
+    const sample = document.createElement("figure");
     const audio = document.createElement("audio");
     audio.controls = true;
     audio.preload = "none";
     audio.src = project.audio;
     audio.setAttribute("aria-label", "Audio sample for " + project.title);
-    article.append(audio);
+    sample.append(audio);
+    if (project.caption) sample.append(textElement("figcaption", project.caption));
+    body.append(sample);
+  } else if (project.caption) {
+    body.append(textElement("p", project.caption));
   }
-  if (project.caption) addText("p", project.caption);
-  if (project.link) addText("a", "Open experiment").href = project.link;
-  if (project.notes) addText("a", "Read the lab notes").href = project.notes;
-  return article;
+  for (const [url, label] of [[project.link, "Open experiment"], [project.notes, "Read the lab notes"]]) {
+    if (url) {
+      const link = textElement("a", label, "entry-link");
+      link.href = url;
+      body.append(link);
+    }
+  }
+  entry.append(summary, body);
+  return entry;
+}
+
+function openLinkedEntry() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement && projects.contains(target)) {
+    target.open = true;
+    target.scrollIntoView();
+  }
 }
 
 async function loadGallery() {
   try {
     const response = await fetch("projects.json");
-    if (!response.ok) throw new Error("Gallery unavailable");
+    if (!response.ok) throw new Error("Index unavailable");
     const list = await response.json();
-    if (!Array.isArray(list)) throw new Error("Invalid gallery index");
-
+    if (!Array.isArray(list)) throw new Error("Invalid index");
     if (list.length) {
       projects.replaceChildren(...list.map(projectEntry));
+      openLinkedEntry();
     } else {
-      const empty = document.createElement("p");
-      empty.className = "status";
-      empty.textContent = "No experiments published yet.";
-      projects.replaceChildren(empty);
+      projects.replaceChildren(textElement("p", "No entries in the notebook yet.", "status"));
     }
   } catch {
-    // Preserve the working repository link from the HTML fallback.
-    projects.querySelector(".status").prepend("The gallery couldn’t load. ");
+    projects.querySelector(".status").prepend("The project index couldn’t load. ");
   }
 }
 
+window.addEventListener("hashchange", openLinkedEntry);
 loadGallery();

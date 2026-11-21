@@ -62,14 +62,7 @@ summary:hover, details[open] { background: #efefe7; }
 .kind, .state { font-size: .875rem; color: var(--muted); }
 .entry-note { max-width: 65ch; padding: 0 1.5rem 1.5rem; }
 .entry-note h3 { margin-bottom: .25rem; }
-#experiments { padding: 2.5rem 0 3rem; }
-#experiments h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.035em; }
-.status, .project p { color: var(--muted); margin-top: .5rem; }
-.project { padding: 1.5rem 0; max-width: 65ch; }
-.project + .project { border-top: 1px solid var(--rule); }
-.project h3 { font-size: 1.25rem; }
-.project audio { display: block; width: min(100%, 34rem); margin-block: .75rem; }
-.project a { display: inline-block; margin: .75rem 1rem 0 0; }
+.status { color: var(--muted); padding-block: 1rem; }
 footer { border-top: 1px solid var(--rule); padding: 1.5rem 0; justify-content: space-between; gap: 1rem; font-size: .875rem; color: var(--muted); }
 @media (max-width: 48rem) {
   .feature { grid-template-columns: 1fr; }
@@ -88,4 +81,67 @@ footer { border-top: 1px solid var(--rule); padding: 1.5rem 0; justify-content: 
   nav { gap: .75rem; }
   .note-header { padding: .75rem 1rem; }
   .section-head { align-items: baseline; flex-wrap: wrap; gap: 0 1rem; }
+}
+
+/* The cover, index and field notes share the same paper and margin rules. */
+.notebook-cover { padding-block: clamp(2.75rem, 6vw, 6rem); }
+.notebook-cover h1, .paper-slip h2, .field-page h1, .method-block h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.055em;
+}
+.notebook-cover h1 { font-size: clamp(4rem, 8vw, 7.3rem); max-width: 10ch; line-height: .94; }
+.notebook-cover h1 em { color: #384f42; }
+.notebook-home .byline, .slip-date, .field-page .byline { letter-spacing: .045em; }
+.paper-slip {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: #f8e8a9;
+  border-top: 4px solid #d3ae4d;
+  box-shadow: 2px 5px 0 #d9d5c657;
+  transform: rotate(1deg);
+}
+.slip-date { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .875rem; }
+.paper-slip h2 { margin: 1.25rem 0 .75rem; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.06; }
+.paper-slip h2 a { text-decoration: none; }
+.paper-slip h2 a:hover { text-decoration: underline; }
+.time-bars { margin: 1.25rem 0; }
+.time-bars div { display: grid; grid-template-columns: 1fr auto; margin-top: .5rem; font-size: .875rem; }
+.time-bars div::after { content: ""; grid-column: 1/-1; height: .3rem; margin-top: .25rem; background: #445946; }
+.time-bars div + div::after { width: 64.57%; }
+.time-bars dd { font-variant-numeric: tabular-nums; }
+.index-deck { margin: -.5rem 0 1.3rem; max-width: 64ch; color: var(--muted); }
+#projects .entry { scroll-margin-block: 1rem; }
+#projects .entry-note { margin-left: .5rem; padding-left: 1rem; border-left: 3px solid #9baf95; }
+#projects .entry-note > p + p { margin-top: .65rem; }
+#projects figure { margin: 1rem 0 0; }
+#projects audio, .take-pair audio { display: block; width: 100%; max-width: 32rem; }
+#projects figcaption { margin-top: .4rem; color: var(--muted); font-size: .875rem; }
+.entry-link { display: inline-block; margin: .8rem 1rem 0 0; font-weight: 600; }
+.method-block { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding: clamp(2.5rem, 5vw, 5rem) 0; }
+.method-block h2, .field-page h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.15; }
+.method-copy { max-width: 62ch; }
+.method-copy p + p { margin-top: .85rem; }
+.field-page { max-width: 50rem; margin-inline: auto; padding-block: clamp(2rem, 6vw, 5rem); }
+.field-page h1 { max-width: 15ch; font-size: clamp(3.25rem, 7vw, 5.25rem); }
+.field-page .intro { max-width: 58ch; }
+.field-page section { border-top: 1px solid var(--rule); padding-block: 1.75rem; }
+.field-page h2 { font-family: Georgia, serif; font-weight: 400; margin-bottom: .65rem; }
+.field-page section > p { max-width: 66ch; }
+.take-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-block: 1.5rem; }
+.take-pair figure { margin: 0; background: #efefe7; padding: 1rem; }
+.take-pair figcaption { font-weight: 700; margin-bottom: .75rem; }
+.take-pair figcaption span { display: block; font-size: .875rem; font-weight: 400; }
+.take-pair a { display: inline-block; margin-top: .75rem; font-size: .875rem; }
+.field-page h3 { font-size: 1rem; }
+.field-page blockquote { max-width: 52ch; margin: .75rem 0 0; padding-left: 1rem; border-left: 3px solid #cfb14c; font: 1.25rem/1.5 Georgia, serif; }
+.field-return { border-top: 1px solid var(--rule); padding-top: 1rem; }
+@media (max-width: 48rem) {
+  .paper-slip { max-width: 34rem; transform: none; }
+  .method-block { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 40rem) {
+  .take-pair { grid-template-columns: 1fr; }
+  .mast { flex-wrap: wrap; padding-block: .65rem; gap: .25rem 1rem; }
+  .mast nav { flex-wrap: wrap; }
 }

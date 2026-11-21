@@ -6,6 +6,30 @@
     "audio": "media/voice-design-zoo/voices/gps-given-up-preview.mp3",
     "caption": "The GPS That’s Given Up, as designed. Listen for the flat, defeated delivery, then hear on the experiment page how much of it the saved voice keeps.",
     "link": "voice-design-zoo/",
-    "notes": "https://github.com/Stephjm24/elevenlabs-lab/blob/main/projects/voice-design-zoo/README.md"
+    "notes": "https://github.com/Stephjm24/elevenlabs-lab/blob/main/projects/voice-design-zoo/README.md",
+    "id": "voice-question",
+    "status": "Published",
+    "observation": "The twelve design previews had distinct characters. When I reused the voices, some of the slow ones sped up and some of the deep ones rose in pitch."
+  },
+  {
+    "id": "telephone-game",
+    "title": "Telephone Game",
+    "pushes": "Speech and translation",
+    "status": "Idea",
+    "hook": "I’d put one sentence through 20 rounds of transcription, translation and revoicing. When do the words still sound plausible but start to mean something else?"
+  },
+  {
+    "id": "agent-question",
+    "title": "Choose your own adventure",
+    "pushes": "Voice agents",
+    "status": "Idea",
+    "hook": "I’d let a listener choose a path by speaking. A few scenes later, would the narrator remember which road we took?"
+  },
+  {
+    "id": "radio-question",
+    "title": "Imaginary radio station",
+    "pushes": "Sound and storytelling",
+    "status": "Idea",
+    "hook": "A local DJ, a station jingle and a weather report from a place I’ve made up. How much of a town can you picture from a minute of radio?"
   }
 ]

@@ -3,58 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Stephan Munroe’s project index and field notes for experiments in voice and sound with ElevenLabs.">
-  <title>ElevenLabs Lab · Stephan Munroe</title>
+  <meta name="description" content="Stephan Munroe’s working notebook. Small experiments, things you can try, and plain-language notes on what happened.">
+  <title>The Munroe Method · Stephan Munroe’s notebook</title>
   <link rel="stylesheet" href="styles.css">
   <script src="gallery.js" defer></script>
 </head>
-<body>
+<body class="notebook-home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast wrap">
-    <a class="brand" href="./"><span aria-hidden="true" class="spine"></span>ElevenLabs Lab</a>
-    <nav aria-label="Main navigation"><a href="#notebook">Project index</a><a href="https://github.com/Stephjm24/elevenlabs-lab">GitHub</a></nav>
+    <a class="brand" href="./"><span aria-hidden="true" class="spine"></span>Stephan Munroe</a>
+    <nav aria-label="Main navigation"><a href="#notebook">Index</a><a href="#method">The method</a><a href="https://github.com/Stephjm24/elevenlabs-lab">GitHub</a></nav>
   </header>
   <main id="main" class="wrap">
-    <section class="feature" aria-labelledby="feature-title">
-      <div class="lead">
-        <p class="byline">Field notes by Stephan Munroe</p>
-        <h1 id="feature-title">An open notebook for experiments.</h1>
-        <p class="intro">I use ElevenLabs to follow a question and see what happens. My background in psychology and neuroscience makes me curious about things like how we hear emotion in a voice. Sometimes I just want to invent a radio station for a town that doesn’t exist.</p>
-        <a class="index-link" href="#notebook">Browse the project index</a>
+    <section class="feature notebook-cover" aria-labelledby="cover-title">
+      <div>
+        <p class="byline">A personal notebook of experiments</p>
+        <h1 id="cover-title">The Munroe <em>Method</em></h1>
+        <p class="intro">Sometimes I start with a problem. Sometimes I just want to know what an imaginary town sounds like on the radio. I make something small, try it, and write down what happens.</p>
+        <a class="index-link" href="#notebook">Explore the notebook</a>
       </div>
-      <aside class="note" aria-labelledby="note-title">
-        <div class="note-header"><span class="pin" aria-hidden="true"></span><h2 id="note-title">Questions in the margins</h2></div>
-        <ul class="questions">
-          <li><a href="voice-design-zoo/#gps-given-up">Can a voice sound tired of giving directions?</a></li>
-          <li><a href="#agent-question">What would a narrator remember about my last choice?</a></li>
-          <li><a href="#radio-question">What’s on the radio in an imaginary town?</a></li>
-        </ul>
+      <aside class="paper-slip" aria-labelledby="slip-title">
+        <p class="slip-date">Field note <time datetime="2026-11-21">21 November 2026</time></p>
+        <h2 id="slip-title"><a href="field-notes/the-ancient-tree/">The tree that lost ten seconds</a></h2>
+        <p>I asked an ancient oak to say “Rest a while.” When I used the voice again, it seemed to be in much more of a hurry.</p>
+        <dl class="time-bars" aria-label="Duration of the same script in two recordings">
+          <div><dt>First reading</dt><dd>30.2 s</dd></div>
+          <div><dt>Saved voice</dt><dd>19.5 s</dd></div>
+        </dl>
+        <a class="index-link" href="field-notes/the-ancient-tree/#listen">Hear the two readings</a>
       </aside>
     </section>
     <section class="index" id="notebook" aria-labelledby="index-title">
       <div class="section-head"><h2 id="index-title">Project index</h2><a href="https://github.com/Stephjm24/elevenlabs-lab/blob/main/IDEAS.md">Full idea notebook</a></div>
-      <details class="entry">
-        <summary><span class="entry-title">Voice Design Zoo</span><span class="kind">Voice design</span><span class="state">Published</span></summary>
-        <div class="entry-note" id="voice-question"><h3>What I found</h3><p>I designed twelve voices from a sentence each, then had each saved voice read its line again. The design previews carried real character, but the saved voices drifted towards the middle: slow voices sped up and deep ones rose. On video, Aurora gave the cleaner talking head for a person, and OmniHuman was the only model that brought a sourdough starter to life. <a href="voice-design-zoo/">Open the experiment</a> or <a href="https://github.com/Stephjm24/elevenlabs-lab/blob/main/projects/voice-design-zoo/README.md">read the lab notes</a>.</p></div>
-      </details>
-      <details class="entry">
-        <summary><span class="entry-title">Telephone Game</span><span class="kind">Speech and translation</span><span class="state">Idea</span></summary>
-        <div class="entry-note"><h3>What I’d listen for</h3><p>I’d put one sentence through 20 rounds of transcription, translation and revoicing. I want to catch the first round where the words still sound plausible but the meaning has slipped.</p></div>
-      </details>
-      <details class="entry">
-        <summary><span class="entry-title">Choose your own adventure</span><span class="kind">Voice agents</span><span class="state">Idea</span></summary>
-        <div class="entry-note" id="agent-question"><h3>What I’d build</h3><p>I’d write a short story with a fork in the road and let the listener choose by speaking. A few scenes later, I’d ask the narrator about the road we took. Does its answer fit the story we actually heard?</p></div>
-      </details>
-      <details class="entry">
-        <summary><span class="entry-title">Imaginary radio station</span><span class="kind">Sound and storytelling</span><span class="state">Idea</span></summary>
-        <div class="entry-note" id="radio-question"><h3>Where I’d start</h3><p>A local DJ, one station jingle and a weather report from a place I’ve made up. I’d like to see how much of a town you can picture from a minute of radio.</p></div>
-      </details>
+      <p class="index-deck">My first collection explores voice, sound and storytelling with ElevenLabs. Open an entry to hear a result or see what I’d try.</p>
+      <div id="experiments">
+        <div id="projects"><p class="status">Explore <a href="voice-design-zoo/">The Voice Design Zoo</a> or browse the <a href="https://github.com/Stephjm24/elevenlabs-lab/tree/main/projects">project folders on GitHub</a>.</p></div>
+      </div>
     </section>
-    <section id="experiments" aria-labelledby="experiments-title">
-      <h2 id="experiments-title">Published experiments</h2>
-      <div id="projects"><p class="status">Browse the <a href="https://github.com/Stephjm24/elevenlabs-lab/tree/main/projects">project folders on GitHub</a>.</p></div>
+    <section id="method" class="method-block" aria-labelledby="method-title">
+      <div><p class="byline">From my notebook</p><h2 id="method-title">How I work</h2></div>
+      <div class="method-copy">
+        <p>As a developer, I can explain how a tool works. When I talk to a clinical or business team, the question I often need to answer is “What would it be like for me to use it?” That’s where the Munroe Method starts.</p>
+        <p>I pick one thing to try and keep the result so you can see or hear it for yourself. I write down what happened, then explain what I think it means. You might hear something I missed.</p>
+        <p>Then I ask where it could be useful. If a small test looks promising, I try it in the situation where someone would actually use it. Sometimes the most useful thing I take away is a better question.</p>
+      </div>
     </section>
   </main>
-  <footer class="wrap"><strong>Stephan Munroe</strong><span>Experiment voices, audio and media are AI-generated with ElevenLabs.</span></footer>
+  <footer class="wrap"><strong>Stephan Munroe</strong><span>Voices and media in the ElevenLabs collection are AI-generated.</span></footer>
 </body>
 </html>
