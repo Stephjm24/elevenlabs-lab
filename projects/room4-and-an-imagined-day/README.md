@@ -12,7 +12,7 @@ They aren't perfect, and that's the point of sharing them. I'm still learning wh
 
 ## Watch the result
 
-[Watch the full video (about 10 minutes, 720p)](../../docs/media/room4-and-an-imagined-day/room4-and-an-imagined-day.mp4)
+[Watch the full video (about 10 minutes, 720p)](../../docs/media/room4-and-an-imagined-day/room4-and-an-imagined-day.mp4) · [Read the field note: how the pieces were built, where they broke and what was taken out](https://stephjm24.github.io/elevenlabs-lab/field-notes/room4-and-an-imagined-day/)
 
 | Section | What it shows | Label |
 | --- | --- | --- |
