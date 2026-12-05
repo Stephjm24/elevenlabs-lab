@@ -153,3 +153,4 @@ footer { border-top: 1px solid var(--rule); padding: 1.5rem 0; justify-content: 
 .field-page li { margin-bottom: .6rem; }
 .field-page section > p + p, .field-page section > ul + p { margin-top: .75rem; }
 .field-page h3 { margin-top: 1.25rem; }
+.slip-earlier { margin-top: 1rem; font-size: .875rem; }

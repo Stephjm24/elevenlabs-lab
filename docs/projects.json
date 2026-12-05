@@ -17,7 +17,7 @@
     "pushes": "Voice and video storytelling",
     "status": "Published",
     "hook": "Can AI voice and video carry a short teaching story well enough to show a method, not just describe it?",
-    "link": "media/room4-and-an-imagined-day/room4-and-an-imagined-day.mp4",
+    "link": "field-notes/room4-and-an-imagined-day/",
     "caption": "About 10 minutes. A fictional clinic room change worked through five discovery steps, then five imagined scenes of an assistant supporting nursing work. AI-generated voices and video, fictional throughout.",
     "notes": "https://github.com/Stephjm24/elevenlabs-lab/blob/main/projects/room4-and-an-imagined-day/README.md",
     "observation": "Dialogue between a nurse and an assistant made 'a person stays in control' easy to see. Motion drift and small voice changes between lines are still visible."
