@@ -23,6 +23,17 @@
     "observation": "Dialogue between a nurse and an assistant made 'a person stays in control' easy to see. Motion drift and small voice changes between lines are still visible."
   },
   {
+    "id": "copilot-explained",
+    "title": "Copilot, explained: two films and a deck",
+    "pushes": "AI presenter and lip-sync",
+    "status": "Published",
+    "hook": "Can a fictional AI presenter do the explaining, so a live training session can focus on what people can actually use?",
+    "link": "field-notes/copilot-explained/",
+    "caption": "Two films of about five minutes each, presented by Emma, a fictional AI-generated guide, plus the slide deck built around them. The note follows every version and decision.",
+    "notes": "https://github.com/Stephjm24/elevenlabs-lab/blob/main/projects/copilot-explained/README.md",
+    "observation": "The presenter worked best when nothing was left to chance. Her worst moments came from silence, and any change to her words meant regenerating a whole scene."
+  },
+  {
     "id": "telephone-game",
     "title": "Telephone Game",
     "pushes": "Speech and translation",

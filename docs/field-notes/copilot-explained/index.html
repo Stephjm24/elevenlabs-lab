@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How two films with an AI presenter and a slide deck for a Copilot session were built over two days: every version, every decision, and where it broke.">
+  <title>Two films, one deck and a presenter who isn't there · The Munroe Method</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="../../"><span aria-hidden="true" class="spine"></span>The Munroe Method</a>
+    <nav aria-label="Main navigation"><a href="../../#notebook">Project index</a></nav>
+  </header>
+  <main id="main" class="wrap">
+    <article class="field-page">
+      <header>
+        <p class="byline">Field note by Stephan Munroe · <time datetime="2026-12-16">16 December 2026</time></p>
+        <h1>Two films, one deck and a presenter who isn't there</h1>
+        <p class="intro">Can an AI presenter do the explaining, so a live session can focus on what people can actually use? I built two short films and a slide deck for a Microsoft Copilot session with a Chief Nurse directorate. The films went through seven versions between them, and the deck through three. This note follows each one from first draft to final, with the decisions that changed it and the places it broke.</p>
+      </header>
+
+      <section id="watch" aria-labelledby="watch-title">
+        <h2 id="watch-title">Start with the finished films</h2>
+        <p><strong>Video 1, Copilot explained (5:17).</strong> A busy Monday, then three practical questions: what can I open today, what could I use it for, and where do I go when my team needs more? Emma, a fictional AI presenter, talks from a box in the corner while the screen acts out each step.</p>
+        <video controls preload="none" poster="../../media/copilot-explained/poster-video-1.jpg" src="../../media/copilot-explained/video-1-copilot-explained.mp4" aria-label="Video 1, Copilot explained"></video>
+        <p><a href="../../media/copilot-explained/video-1-copilot-explained.mp4">Open the video file</a></p>
+        <p><strong>Video 2, from a blank page to a use case (4:35).</strong> Emma sketches a familiar task from memory, then keeps asking questions until the map matches how the work really happens. Only then does she ask where AI fits.</p>
+        <video controls preload="none" poster="../../media/copilot-explained/poster-video-2.jpg" src="../../media/copilot-explained/video-2-blank-page-to-use-case.mp4" aria-label="Video 2, from a blank page to a use case"></video>
+        <p><a href="../../media/copilot-explained/video-2-blank-page-to-use-case.mp4">Open the video file</a> · Full-size films and the deck are on the <a href="https://github.com/Stephjm24/elevenlabs-lab/releases/tag/copilot-explained-v1">release page</a>.</p>
+      </section>
+
+      <section aria-labelledby="how-title">
+        <h2 id="how-title">How the work ran</h2>
+        <p>Everything was made in one conversation with Claude over two days. The pattern never changed: I watched a version, said what I wanted changed, Claude said back what it understood and what it would cost, and only then did it build. That "confirm before you change anything" step caught several misunderstandings before they cost credits.</p>
+        <p>The order was Video 1 first, then the deck around it, then Video 2 for the gap the deck left, then the final deck with both films inside.</p>
+      </section>
+
+      <section aria-labelledby="v1-title">
+        <h2 id="v1-title">Video 1: five versions</h2>
+
+        <h3>Version 1: a voice and some moving boxes</h3>
+        <p>The first cut was 4:40 of narration from ElevenLabs' "Emma" voice over clean motion graphics, timed word by word. A prompt types itself out and gets taken apart. A draft is checked side by side against its source. The voice cost about 2,200 credits. There was no AI footage and no logos, and every example was invented.</p>
+        <p>The feedback was "really good". The changes were cosmetic: a plain white background, the organisation's branding, and the real Microsoft product icons so people would recognise what they were looking at.</p>
+
+        <h3>Version 2: real icons, white background</h3>
+        <p>Finding official icons took longer than adding them. The Power Platform icons came from Microsoft's published icon pack. Copilot's icon, and Teams, Excel and SharePoint, were pulled out of Microsoft's Copilot adoption kit, because there's no public Copilot icon download. Outlook, Word and OneDrive weren't in either, so they stayed as text for now. There's no separate icon for the paid Premium tier, so it got the Copilot icon with an "M365" badge.</p>
+        <div class="take-pair">
+          <figure><figcaption>Version 1 <span>Beige, text labels only</span></figcaption><img src="../../media/copilot-explained/notes/v1-tools-first-cut.jpg" alt="A staircase of tool cards on a beige background: Copilot Chat, Copilot Premium, Agent Builder, Power Automate and Copilot Studio, labelled in text only." width="960" height="540"></figure>
+          <figure><figcaption>Version 2 <span>White, with product icons</span></figcaption><img src="../../media/copilot-explained/notes/v1-tools-with-icons.jpg" alt="The same staircase of tool cards on white, each now carrying its Microsoft product icon." width="960" height="540"></figure>
+        </div>
+        <p>The narration and timing didn't change, so this version cost no credits.</p>
+
+        <h3>Version 3: Emma appears</h3>
+        <p>Three asks came back. Add the missing app icons. Show where Premium's answers actually come from, not just a link. And give the narrator a face: a realistic Emma in a presenter box, bottom left, who introduces herself first.</p>
+        <p>Emma had to be fictional, with no uniform or badges, so four portraits were generated. Portrait 1 was chosen and run on the higher-fidelity Avatar 6 model rather than the cheaper Turbo one. She opens full screen with a caption saying she's a fictional, AI-generated guide. Then she shrinks into a box labelled "AI presenter" for the rest of the film. Every scene's content was scaled to 80% to make room for her.</p>
+        <figure><img src="../../media/copilot-explained/notes/emma-portrait-options.jpg" alt="Four numbered portraits of a fictional presenter in a navy blazer against a pale grey background." width="1280" height="720" style="width:100%;height:auto"><figcaption>The four candidate portraits. Number 1 became Emma. All four are AI-generated, and none is a real person.</figcaption></figure>
+        <p>The missing Outlook, Word and OneDrive icons turned up in two other Microsoft adoption decks, so all six apps finally matched.</p>
+        <figure><img src="../../media/copilot-explained/notes/v1-work-environment.jpg" alt="A diagram of 'you' connected by an NHS account to a work environment containing Outlook, Teams, Word, Excel, SharePoint and OneDrive, each with its icon, with Emma in a box at the bottom left." width="960" height="540" style="width:100%;height:auto"><figcaption>The "work environment" scene with all six app icons and Emma in her box.</figcaption></figure>
+        <p>Emma's eight clips cost about 84,500 credits at full price, roughly half that after a promotion.</p>
+
+        <h3>Version 4: the glitch and the silent pause</h3>
+        <p>Two things in version 3 looked wrong.</p>
+        <ul>
+          <li><strong>Emma twitched whenever she was quiet.</strong> Silent gaps between scenes had been filled by looping a few of her frames back and forth. It read as a glitch, most clearly between 0:14 and 0:18. The fix was to rest on a still of her portrait and blend into and out of each talking clip over four frames.</li>
+          <li><strong>She went silent while the sources opened.</strong> A seven-second pause had been added so the meeting notes could open on screen. Emma just sat there. The ask was for her to explain what was happening, so the scene was rewritten, revoiced and lip-synced again.</li>
+        </ul>
+        <div class="take-pair">
+          <figure><figcaption>Version 3 <span>The table, while Emma waits silently</span></figcaption><img src="../../media/copilot-explained/notes/v1-sources-silent.jpg" alt="An actions table with owner, due date and source links, and Emma in her box not speaking." width="960" height="540"></figure>
+          <figure><figcaption>Version 5 <span>The original notes open beside the table</span></figcaption><img src="../../media/copilot-explained/notes/v1-sources-explained.jpg" alt="Meeting notes labelled 'Original source' open beside the actions table. The supervision slots line is highlighted, with 10 Jan crossed out and 17 Jan moving into the table." width="960" height="540"></figure>
+        </div>
+        <p>Emma now says "Here are the original meeting notes" while Copilot visibly finds the supervision-slots line, crosses out the old date and drops the new one into the table. A small fix rode along too: the line striking through "What is AI?" had been sitting under the words, and now crosses through them. The new scene 4 clip came in at about 20,000 credits, a bit over the 17,000 estimate because the new narration ran longer.</p>
+
+        <h3>Version 5: changing the ground rules</h3>
+        <p>The ground rules said "keep patient information out of it, and leave clinical decisions to clinicians". That's a little stricter than national guidance. More importantly, it invited a debate the session wasn't for. The wording became "Its main job is to help with your admin work. It assists, but you still own the decisions." Questions about patient information were left for the Q&amp;A.</p>
+        <p>One spoken sentence meant a new voice take and a new scene 7 clip, about 11,000 credits at full price. The on-screen cards, title footnote and end card were reworded to match at no cost.</p>
+      </section>
+
+      <section aria-labelledby="deck-title">
+        <h2 id="deck-title">The deck: from a lecture to a tour</h2>
+        <p>The deck started from three guide documents: research notes, a master script and a pack of screenshots. They were treated as a guide, not a script. Before building, Claude wrote out the full narration of Video 1 as a scene-by-scene record, so the deck wouldn't repeat anything the film already covered.</p>
+        <ul>
+          <li><strong>Draft 1 (12 slides).</strong> This went deep on prompting: why vague prompts fail, the four parts of a good prompt, and phrases that make answers checkable. The feedback was that it focused too much on prompting.</li>
+          <li><strong>Draft 2 (12 slides).</strong> This became a guided tour of what people can actually open, with a real screenshot on almost every slide: the Copilot Chat home screen, custom instructions, Projects, scheduled prompts and three slides on Agent Builder. Numbered markers sit on each screenshot, with a short "what you might type" beside it. Prompting shrank to one slide and checking to another. The aim moved from depth to awareness.</li>
+        </ul>
+        <div class="take-pair">
+          <figure><figcaption>Draft 1 <span>Four parts of a prompt, as theory</span></figcaption><img src="../../media/copilot-explained/notes/deck-draft-1-prompting.jpg" alt="Slide titled 'Four things a useful prompt tells Copilot' with four coloured cards: goal, context, source and expectations." width="960" height="540"></figure>
+          <figure><figcaption>Final <span>The real screen, with numbered markers</span></figcaption><img src="../../media/copilot-explained/notes/deck-final-copilot-chat.jpg" alt="Slide titled 'This is your Copilot Chat' showing a Copilot home screenshot with numbered markers for the message box, New, Agents, and Workspaces and Projects." width="960" height="540"></figure>
+        </div>
+        <ul>
+          <li><strong>Final (14 slides plus 3 in the appendix).</strong> Both films are embedded and play on a click. Every slide fades in, and content builds one click at a time in the order you talk through it. The speaker notes mark each click. A "your turn" slide based on the NHS Promptathon use case card follows Video 2. Three slides are marked as skippable if time is short, because the two films alone take nearly ten minutes.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="v2-title">
+        <h2 id="v2-title">Video 2: a map that keeps growing</h2>
+        <p>Once draft 2 of the deck was settled, one gap stood out. Nothing showed how you'd go from "I have an idea" to "this is worth building". The brief for Video 2 was Emma drawing a process on paper and refining it, using the NHS Promptathon template as the backbone. The worked example was summarising staff feedback after a teaching session.</p>
+
+        <h3>The review cut: one tidy map</h3>
+        <p>To save credits, the first cut used Emma's real voice over a still portrait. Lip-sync was held back until the script was approved. The sketch tidied into one clean map almost straight away.</p>
+        <figure><img src="../../media/copilot-explained/notes/v2-first-map.jpg" alt="A clean six-step process map, from forms coming in to the educator deciding, with two steps tagged 'Copilot could help'." width="960" height="540" style="width:100%;height:auto"><figcaption>Review cut: the sketch becomes a tidy map in a single step.</figcaption></figure>
+        <p>The feedback changed the film's centre. Emma should talk on camera, never mind the credits. And the map shouldn't jump from sketch to finished. It should grow as you realise what you don't know: who handles this part, what haven't we considered, and asking the person who owns each step. Then the follow-up: don't make that a rigid "version 1, 2, 3" either. Just show the questions changing the map over time.</p>
+
+        <h3>The final cut: ask, redraw, ask again</h3>
+        <div class="take-pair">
+          <figure><figcaption>A blank page <span>"What I think happens"</span></figcaption><img src="../../media/copilot-explained/notes/v2-blank-page.jpg" alt="A hand-drawn five-box sketch titled 'Feedback after a teaching session: what I think happens'." width="960" height="540"></figure>
+          <figure><figcaption>Question it <span>Sticky notes for what you don't know</span></figcaption><img src="../../media/copilot-explained/notes/v2-questions.jpg" alt="The same sketch with question marks on the boxes and a row of yellow sticky notes underneath." width="960" height="540"></figure>
+          <figure><figcaption>Ask the owners <span>Every answer changes the map</span></figcaption><img src="../../media/copilot-explained/notes/v2-owners.jpg" alt="Answers from a coordinator, a SharePoint lead and a practice educator beside the sketch, which now shows paper and email forms and one agreed folder, plus a new question." width="960" height="540"></figure>
+          <figure><figcaption>The whole system <span>Only now: where does AI fit?</span></figcaption><img src="../../media/copilot-explained/notes/v2-whole-system.jpg" alt="A clean swimlane map with rows for the coordinator, team SharePoint and practice educator, showing hand-offs, where Copilot can help, a person checking and the educator deciding." width="960" height="540"></figure>
+        </div>
+        <p>Some answers close a question and some open a new one, like "who scans the paper forms?" The use case card, the tools ("pick the smallest tool that does the job") and one prompt per step follow from the finished map. After testing, the film goes back to that same map rather than drawing a new one: an online form replaces the typing step, and checking is marked as taking longer than expected.</p>
+        <figure><img src="../../media/copilot-explained/notes/v2-back-to-map.jpg" alt="The swimlane map updated after a test: an online form replaces typing, and the check step is flagged as taking longer than expected. Caption: the map keeps changing, and that's the point." width="960" height="540" style="width:100%;height:auto"><figcaption>"The map keeps changing, and that's the point."</figcaption></figure>
+        <p>Ten lip-synced clips cost about 156,000 credits at full price, and the voice about 2,800.</p>
+      </section>
+
+      <section aria-labelledby="broke-title">
+        <h2 id="broke-title">Where it broke</h2>
+        <ul>
+          <li><strong>Silence is the hardest thing for an avatar.</strong> Both of Video 1's worst moments came from Emma having nothing to say: frame loops that twitched, and a pause that looked like a mistake. A still portrait for gaps and narration over every reveal solved both.</li>
+          <li><strong>Words are expensive, pictures are free.</strong> Every on-screen change was re-rendered for nothing. Every change to Emma's words meant a new voice take and a new lip-sync clip for the whole scene, from about 11,000 to 20,000 credits each.</li>
+          <li><strong>Icons are harder to source than to place.</strong> There's no single official download for Copilot and Office app icons. They had to be extracted from adoption decks, and the older ones were small.</li>
+          <li><strong>Estimates ran low.</strong> Regenerated clips came in above estimate when rewritten narration ran longer than planned.</li>
+          <li><strong>Time.</strong> Two films of about five minutes each pushed a 15-minute session to 20. The fix was to mark slides as optional rather than cut the films.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="out-title">
+        <h2 id="out-title">What I took out before sharing</h2>
+        <ul>
+          <li><strong>The organisation's logo and values line.</strong> They sat in the corner of every scene and on the title and end cards. They've been painted out of these copies frame by frame, and removed from the decks.</li>
+          <li><strong>The organisation's name in the decks.</strong> It's reworded to "here" or "at work". It still appears once in Emma's narration near the end of Video 1 and on a few on-screen labels, because changing her words means new lip-sync.</li>
+          <li><strong>Real people.</strong> There were none to remove. Emma is fictional, and every name, date and figure in the examples is invented.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="take-title">
+        <h2 id="take-title">What I take from it</h2>
+        <p>An AI presenter can carry the explaining. Emma made the "what is this, what can I do with it" part consistent and repeatable, so the live session could be about the real screens. But she only works when everything around her is controlled: every word on screen drawn by hand, every pause planned, every claim checked. The most useful thing to come out of the process wasn't a feature. It was the rhythm of confirming what was asked before building anything.</p>
+      </section>
+
+      <section aria-labelledby="next-title">
+        <h2 id="next-title">What I'd try next</h2>
+        <p>Lock the script, including where the presenter pauses, before generating any lip-sync. Keep every talking-head clip from the start, so a later change to the screen never needs anything regenerated. And try Video 2's "ask the owners" scene as a live exercise with a real team.</p>
+      </section>
+
+      <section aria-labelledby="recipe-title">
+        <h2 id="recipe-title">How it was made</h2>
+        <ul>
+          <li><strong>Voice:</strong> ElevenLabs text to speech (Eleven v4) with the "Emma" voice, one take per line.</li>
+          <li><strong>Presenter:</strong> a fictional portrait generated in ElevenLabs, lip-synced with HeyGen Avatar 6 at 1080p inside an ElevenLabs flow.</li>
+          <li><strong>Graphics, captions and assembly:</strong> Python (Pillow) and ffmpeg at 1920 × 1080, 25 fps.</li>
+          <li><strong>Deck:</strong> a PowerPoint file with embedded films, fade builds and full speaker notes.</li>
+          <li><strong>Credits:</strong> about 280,000 ElevenLabs credits at full price across both films, almost all for lip-sync. A promotion halved most of Video 1's.</li>
+        </ul>
+      </section>
+
+      <p class="field-return"><a href="https://github.com/Stephjm24/elevenlabs-lab/blob/main/projects/copilot-explained/README.md">Read the experiment notes</a> · <a href="https://github.com/Stephjm24/elevenlabs-lab/tree/main/projects/copilot-explained">Scripts and render code</a> · <a href="../../#notebook">Back to the project index</a></p>
+    </article>
+  </main>
+  <footer class="wrap"><strong>Stephan Munroe</strong><span>Emma's voice and video are AI-generated with ElevenLabs. Emma is fictional, and every example is invented.</span></footer>
+</body>
+</html>
