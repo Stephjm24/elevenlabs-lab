@@ -15,7 +15,6 @@ Everything was built in one long working session over two days, in conversation,
 - [Field note: how the films and the deck were built, version by version](https://stephjm24.github.io/elevenlabs-lab/field-notes/copilot-explained/)
 - [Video 1: Copilot, explained (5:17, 720p)](../../docs/media/copilot-explained/video-1-copilot-explained.mp4)
 - [Video 2: from a blank page to a use case (4:35, 720p)](../../docs/media/copilot-explained/video-2-blank-page-to-use-case.mp4)
-- Full-size downloads (1080p videos, the final deck with both films embedded, and both earlier drafts) are on the [release page](https://github.com/Stephjm24/elevenlabs-lab/releases/tag/copilot-explained-v1).
 
 | Piece | Versions | What changed along the way |
 | --- | --- | --- |
